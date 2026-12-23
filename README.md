@@ -16,3 +16,7 @@ Live at https://www.wecleanitallfl.com (wecleanitallfl.com forwards there). The 
 Time rule (permanent): every time shown to people is 24-hour military time, HH:mm (00:00 to 23:59), never AM/PM. All screens format times through `app/time.js` (demo copy in `demo/app/time.js`); server messages use the same rule in Miami time. `node --test tests/` fails if any user-facing file formats a 12-hour clock.
 
 Contact: 954-320-9303 · wecleanitallfl@gmail.com · Instagram @wecleanitallfl
+
+## License and ownership
+
+© 2026 RDCM NATION, INC. All rights reserved. This code, design and content are proprietary and confidential. No copying, modification, distribution or reuse without written permission from RDCM NATION, INC. See [LICENSE](LICENSE).
