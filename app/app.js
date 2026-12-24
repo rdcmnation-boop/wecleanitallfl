@@ -266,6 +266,7 @@
         '<div class="doors"><p class="label center">' + esc(t("have_account")) + " · " + esc(t("sign_in_as")) + '</p><div class="door-row">' +
         [["customer", "home"], ["worker", "broom"], ["admin", "shield"]].map(([r, ic]) => '<button class="door d-' + r + '" data-act="signin" data-as="' + r + '">' + icon(ic) + "<span>" + esc(t("door_" + r)) + "</span><small>" + esc(t("door_" + r + "_sub")) + "</small></button>").join("") + "</div></div>" +
         '<a class="link-btn center" href="/comercial/">' + esc(t("comm_eyebrow")) + "</a>" +
+        '<p class="fine center legal-links"><a href="/privacy/">' + esc(t("privacy")) + '</a> · <a href="/terms/">' + esc(t("terms")) + "</a></p>" +
         (API.mode === "demo" ?'<div class="demo-try"><span>' + esc(t("demo_try")) + ':</span><button class="pill" data-act="demo" data-kind="customer">' + esc(t("demo_customer")) +
           '</button><button class="pill" data-act="demo" data-kind="worker">' + esc(t("demo_worker")) + '</button><button class="pill" data-act="demo" data-kind="owner">' + esc(t("demo_owner")) + "</button></div>" : "");
     } else if (S.screen === "signup") {
