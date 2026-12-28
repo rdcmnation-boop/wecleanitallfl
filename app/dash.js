@@ -8,7 +8,7 @@
   const I = window.WCIA_I18N;
   Object.assign(I.es, {
     m_home: "Inicio", m_schedule: "Agenda", m_ratings: "Calificaciones", m_career: "Capacitación y carrera", m_tips: "Consejos",
-    m_help: "Ayuda", m_menu: "Menú", tab_home: "Inicio", tab_more: "Más",
+    m_help: "Asistencia", m_menu: "Menú", tab_home: "Inicio", tab_more: "Más",
     fee_cleaner: "Para tu limpiador", fee_service: "Tarifa de servicio ({p}%)", fee_total: "Total",
     payout_title: "Cómo te pagan", payout_keep: "Te quedas con el 100% del precio del trabajo y de las propinas.", payout_weekly: "Pago semanal", payout_free: "Gratis, cada lunes a tu banco",
     payout_instant: "Pago el mismo día", payout_per: "por retiro", payout_soon: "Los pagos en la app empiezan cuando se activen los pagos con tarjeta.",
@@ -37,7 +37,7 @@
     week_goal: "Meta semanal", goal_prompt: "¿Cuánto quieres ganar esta semana? (en dólares)", goal_left: "Faltan {m}",
     goal_set: "Poner meta", goal_done: "¡Meta cumplida!", earn_history: "Historial de ganancias",
     acct_profile: "Perfil, servicios y documentos", acct_lang: "Idioma de la app", acct_version: "Versión",
-    help_title: "Ayuda", help_faq: "Preguntas frecuentes", help_contact: "Habla con nosotros",
+    help_title: "Asistencia", help_faq: "Preguntas frecuentes", help_contact: "Habla con nosotros",
     trk_finding: "Buscando limpiador", trk_assigned: "Limpiador asignado", trk_onway: "En camino", trk_cleaning: "Limpiando", trk_done: "Listo",
     trk_h_finding: "Buscando al mejor limpiador cerca de ti", trk_h_assigned: "{name} va a limpiar tu lugar", trk_h_onway: "{name} va en camino",
     trk_h_cleaning: "{name} está limpiando", trk_h_done: "¡Limpieza completa!", trk_since: "desde {t}",
@@ -65,7 +65,7 @@
   });
   Object.assign(I.en, {
     m_home: "Home", m_schedule: "Schedule", m_ratings: "Ratings", m_career: "Training & career", m_tips: "Tips",
-    m_help: "Help", m_menu: "Menu", tab_home: "Home", tab_more: "More",
+    m_help: "Assistance", m_menu: "Menu", tab_home: "Home", tab_more: "More",
     fee_cleaner: "For your cleaner", fee_service: "Service fee ({p}%)", fee_total: "Total",
     payout_title: "How you get paid", payout_keep: "You keep 100% of the job price and tips.", payout_weekly: "Weekly payout", payout_free: "Free, every Monday to your bank",
     payout_instant: "Same-day payout", payout_per: "per cash-out", payout_soon: "In-app payouts start when card payments are turned on.",
@@ -94,7 +94,7 @@
     week_goal: "Weekly goal", goal_prompt: "How much do you want to earn this week? (dollars)", goal_left: "{m} remaining",
     goal_set: "Set goal", goal_done: "Goal reached!", earn_history: "Earnings history",
     acct_profile: "Profile, services & documents", acct_lang: "App language", acct_version: "Version",
-    help_title: "Help", help_faq: "Frequent questions", help_contact: "Talk to us",
+    help_title: "Assistance", help_faq: "Frequent questions", help_contact: "Talk to us",
     trk_finding: "Finding a cleaner", trk_assigned: "Cleaner assigned", trk_onway: "On the way", trk_cleaning: "Cleaning", trk_done: "Done",
     trk_h_finding: "Finding the best cleaner near you", trk_h_assigned: "{name} will clean your place", trk_h_onway: "{name} is on the way",
     trk_h_cleaning: "{name} is cleaning", trk_h_done: "Cleaning complete!", trk_since: "since {t}",

@@ -134,7 +134,7 @@ window.WCIA_I18N = {
     // account
     language: "Idioma", my_account: "Mi cuenta", role_customer: "Cliente", role_worker: "Limpiador", role_admin: "Dueño",
     install_app: "Instalar en el teléfono", install_hint: "En iPhone: Compartir → Agregar a inicio.",
-    help: "Ayuda", privacy_note: "Tu dirección y teléfono solo se comparten con quien hace tu limpieza.",
+    help: "Asistencia", privacy_note: "Tu dirección y teléfono solo se comparten con quien hace tu limpieza.",
     wa_msg_customer: "Hola, soy {name} de We Clean It All. Sobre el pedido {code}.",
     wa_msg_offer: "We Clean It All: trabajo {code} · {service} · {area} · {when} · {pay}. Abre la app para aceptar: {url}",
     wa_msg_worker: "Hola {name}, te escribe We Clean It All.",
@@ -276,7 +276,7 @@ window.WCIA_I18N = {
     n_worker_rejected: "Your account was not approved", n_worker_suspended: "Your account was paused", n_worker_pending: "Your account is under review",
     language: "Language", my_account: "My account", role_customer: "Customer", role_worker: "Cleaner", role_admin: "Owner",
     install_app: "Install on your phone", install_hint: "On iPhone: Share → Add to Home Screen.",
-    help: "Help", privacy_note: "Your address and phone are shared only with the person who cleans for you.",
+    help: "Assistance", privacy_note: "Your address and phone are shared only with the person who cleans for you.",
     wa_msg_customer: "Hi, this is {name} from We Clean It All. About order {code}.",
     wa_msg_offer: "We Clean It All: job {code} · {service} · {area} · {when} · {pay}. Open the app to accept: {url}",
     wa_msg_worker: "Hi {name}, this is We Clean It All.",
