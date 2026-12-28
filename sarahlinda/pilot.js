@@ -1,4 +1,4 @@
-// Sarahlinda pilot: cleaning companies only. Rule-based, English, no server.
+// Saralinda pilot: cleaning companies only. Rule-based, English, no server.
 // The customer sends the finished request from their own text or email app. No request is stored anywhere.
 {
   const $ = (id) => document.getElementById(id);
@@ -19,11 +19,11 @@
     { k: "notes", l: "Notes", q: "Anything else they should know? Please don't send passwords or access codes.", c: ["No, that's all"] }
   ];
   const line = (x) => Q().map((q) => q.l + ": " + (x[q.k] || "-")).join("\n");
-  const message = (x) => "New request for " + biz.name + "\n\n" + line(x) + "\n\nYou may call or text me about this request.\nWritten with Sarahlinda, virtual assistant.";
+  const message = (x) => "New request for " + biz.name + "\n\n" + line(x) + "\n\nYou may call or text me about this request.\nWritten with Saralinda, virtual assistant.";
   const OFFER = "\n\nWould you like to leave a request?";
   const A = (k) => ({
     urgent: "If anyone is in danger, call 911 now. For an urgent cleaning need, call " + biz.phone + ".",
-    who: "I'm Sarahlinda, a virtual assistant for " + biz.name + ". I'm not a person. I help you write a request that you send to the team.",
+    who: "I'm Saralinda, a virtual assistant for " + biz.name + ". I'm not a person. I help you write a request that you send to the team.",
     problem: "I'm sorry about that. Please call " + biz.phone + " so a person can help you.",
     person: "Of course. Call or text " + biz.phone + (biz.email ? ", or email " + biz.email : "") + ".",
     trust: "That is a question for the team. Please call " + biz.phone + ".",
@@ -49,7 +49,7 @@
   const CARD = /\b(?:\d[ -]?){13,16}\b/;
   const say = (x, c) => { talk.push(["s", x]); if (c) chips = c; draw(); };
   const ask = (i, pre) => { step = i; say((pre ? pre + "\n\n" : "") + Q()[i].q, [...Q()[i].c, "Stop"]); };
-  const begin = () => { talk = []; step = -1; d = {}; edit = ready = false; say("Hello! I'm Sarahlinda, the virtual assistant for " + biz.name + ".\n\nHow can I help you?", START); };
+  const begin = () => { talk = []; step = -1; d = {}; edit = ready = false; say("Hello! I'm Saralinda, the virtual assistant for " + biz.name + ".\n\nHow can I help you?", START); };
   function review() { step = -1; edit = false; ready = true; last = { ...d }; say("Your request is ready. Please check it:\n\n" + line(d) + "\n\nIt is not sent yet. Choose text or email, then press Send in that app. Nothing is booked until a person confirms.", ["SEND"]); }
   function answer(x) {
     const q = Q()[step];

@@ -240,8 +240,8 @@
       try { await API.adminPushAdd(sub.endpoint); } catch (e) { await sub.unsubscribe().catch(() => {}); throw e; } // never say "on" when the server did not save it
     } else { const sub = await reg.pushManager.getSubscription(); if (sub) { await API.adminPushRemove(sub.endpoint); await sub.unsubscribe(); } }
   }
-  // Sarahlinda takes quote requests, so only customers see her button.
-  const sarahBtn = (cls) => window.SARAH && window.SARAH.on && role() === "customer" ? '<button type="button" class="btn solid ' + cls + '" data-act="sarah">' + icon("chat") + "Sarahlinda</button>" : "";
+  // Saralinda takes quote requests, so only customers see her button.
+  const sarahBtn = (cls) => window.SARAH && window.SARAH.on && role() === "customer" ? '<button type="button" class="btn solid ' + cls + '" data-act="sarah">' + icon("chat") + "Saralinda</button>" : "";
   window.addEventListener("sarah", () => { if (S.me && S.screen === "app" && !(document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) render(); });
   async function refreshChat() {
     if (document.hidden) return;
