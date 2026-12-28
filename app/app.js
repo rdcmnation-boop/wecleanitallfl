@@ -118,7 +118,9 @@
     const s = document.createElement("script"); s.src = "/app/dash.js?v=" + APP_VERSION; s.onload = s.onerror = () => ok(); document.head.appendChild(s);
   });
   async function boot() {
-    await ensureDash();
+    // Is the owner's chat switch on? Wait at most 1.5 s; until we know, the Chat button stays hidden.
+    const chat = API.chatInfo().then((r) => { S.chatOn = !!(CFG.CHAT_URL && r && r.on === true); }).catch(() => {});
+    await Promise.all([ensureDash(), Promise.race([chat, new Promise((ok) => setTimeout(ok, 1500))])]);
     document.documentElement.lang = lang;
     if (API.hasSession()) {
       try { S.me = await API.me(); } catch (e) { S.me = null; }
@@ -202,13 +204,13 @@
         if (sys === "updates") return { activity: await API.adminActivity() };
         if (sys === "customers") return { customers: await API.adminCustomers() };
         if (sys === "agents") { const [agents, pending, log, ov] = await Promise.all([API.adminAgents(), API.adminPendingApprovals(), API.adminAgentLog(50), API.adminAgentOverview().catch(() => null)]); const money = await API.adminMoney().catch(() => null); return { agents, pending, log, ov, money }; }
-        if (sys === "connectors") return { stats: await API.adminStats() };
+        if (sys === "connectors") { const [stats, chat] = await Promise.all([API.adminStats(), API.chatInfo().catch(() => null)]); return { stats, chat }; }
         if (sys === "account") return { dev: S.me && S.me.isAdmin ? await API.deviceStatus().catch(() => null) : null };
         return {};
       },
       workers: async () => ({ workers: await API.adminWorkers() }),
       bookings: async () => { const [bookings, workers] = await Promise.all([API.adminBookings(), API.adminWorkers()]); return { bookings, workers }; },
-      connectors: async () => ({ stats: await API.adminStats() })
+      connectors: async () => { const [stats, chat] = await Promise.all([API.adminStats(), API.chatInfo().catch(() => null)]); return { stats, chat }; }
     };
     if (!loaders[tab]) { render(); return; }
     if (!quiet) { S.data.loading = true; render(); }
@@ -738,7 +740,7 @@
       '<button class="btn solid block" type="submit">' + esc(t("save")) + "</button></form>" +
       '<div class="card"><p class="label">' + icon("phone") + esc(t("install_app")) + '</p><p class="muted">' + esc(t("install_hint")) + "</p></div>" +
       '<div class="card"><p class="label">' + esc(t("help")) + '</p><div class="row gap"><a class="btn ghost small" href="' + tel(CFG.BUSINESS_PHONE) + '">' + icon("phone") + esc(t("call")) + "</a>" +
-      '<a class="btn wa small" target="_blank" rel="noopener noreferrer" href="' + esc(CFG.CHAT_URL) + '">' + icon("chat") + "Chat</a></div></div>" +
+      (S.chatOn ? '<a class="btn wa small" target="_blank" rel="noopener noreferrer" href="' + esc(CFG.CHAT_URL) + '">' + icon("chat") + "Chat</a>" : "") + "</div></div>" +
       (S.me.isAdmin && S.data && S.data.dev ? '<div class="card"><p class="label">' + icon("shield") + esc(t("dev_title")) + '</p><p class="muted">' +
         esc(S.data.dev.this_device ? t("dev_this_yes") : t("dev_this_no")) + " " + esc(t("dev_count", { n: S.data.dev.active || 0 })) + '</p><div class="row gap">' +
         (S.data.dev.this_device ? '<button class="btn ghost small" data-act="devforget">' + esc(t("dev_forget")) + "</button>" : "") +
@@ -761,7 +763,7 @@
     const title = { pending: t("pending_title"), rejected: t("rejected_title"), suspended: t("suspended_title") }[w.status];
     return '<div class="banner ' + (w.status === "pending" ? "warn" : "bad") + '">' + icon("shield") + "<div><b>" + esc(title) + "</b><p>" + esc(w.status === "pending" ? t("pending_sub") : "") + "</p>" +
       (gaps.length ? '<p class="small">' + esc(t("profile_missing", { f: gaps.join(", ") })) + '</p><button class="btn solid small" data-act="tab" data-tab="profile">' + esc(t("complete_profile")) + "</button>" :
-        '<a class="btn wa small" target="_blank" rel="noopener noreferrer" href="' + esc(CFG.CHAT_URL) + '">' + icon("chat") + esc(t("contact_owner")) + "</a>") + "</div></div>";
+        (S.chatOn ? '<a class="btn wa small" target="_blank" rel="noopener noreferrer" href="' + esc(CFG.CHAT_URL) + '">' + icon("chat") : '<a class="btn ghost small" href="' + esc(tel(CFG.BUSINESS_PHONE)) + '">' + icon("phone")) + esc(t("contact_owner")) + "</a>") + "</div></div>";
   }
   function vJobs() {
     const w = S.me.worker;
@@ -1120,7 +1122,12 @@
     const s = S.data.stats || {};
     const live = API.mode === "live";
     const row = (ic, name, state, cls, desc) => '<div class="conn"><div class="conn-ic">' + icon(ic) + "</div><div><b>" + esc(name) + '</b><p class="muted">' + esc(desc) + '</p></div><span class="pill ' + cls + '">' + esc(state) + "</span></div>";
-    return '<h1 class="title">' + esc(t("tab_connectors")) + "</h1>" +
+    const L = lang === "es", ch = S.data.chat, on = !!(ch && ch.on);
+    const chatCard = '<section class="card"><p class="label">' + icon("chat") + esc(L ? "Chat para clientes" : "Customer chat") + '</p><div class="ag-row"><div><b>' +
+      esc(!ch ? (L ? "No se pudo leer" : "Couldn't read it") : on ? (L ? "Encendido" : "On") : (L ? "Apagado" : "Off")) + "</b><small>" +
+      esc(on ? (L ? "Los clientes ven el botón Chat." : "Customers see the Chat button.") : (L ? "El botón Chat está oculto. Llamar sigue activo." : "The Chat button is hidden. Call still works.")) + "</small></div>" +
+      (ch ? '<button class="btn ' + (on ? "ghost" : "solid") + ' small" style="white-space:nowrap;flex:none" data-act="chatswitch" data-on="' + (on ? "0" : "1") + '">' + esc(on ? (L ? "Apagar" : "Turn off") : (L ? "Encender" : "Turn on")) + "</button>" : "") + "</div></section>";
+    return '<h1 class="title">' + esc(t("tab_connectors")) + "</h1>" + chatCard +
       '<div class="card stack">' +
       row("shield", t("conn_db"), live ? t("conn_ready") : "Demo", live ? "ok" : "warn", live ? t("conn_db_live") : t("conn_db_demo")) +
       row("chat", t("conn_whatsapp"), t("conn_manual"), "ok", t("conn_wa_desc") + (s.whatsapp_queued ? " " + t("queued_msgs", { n: s.whatsapp_queued }) + "." : "")) +
@@ -1265,6 +1272,9 @@
       if (a === "agcap") { const v = window.prompt(lang === "es" ? "Tope mensual de IA en dólares (0 = IA apagada)" : "Monthly AI cap in dollars (0 = AI off)", String(st.ai_monthly_cap_usd ?? 10)); if (v == null) return; cap = Math.max(0, Math.min(1000, Number(String(v).replace(/[^\d.]/g, "")) || 0)); }
       if (a === "agmsg") msg = !st.messaging_on;
       await run(() => API.adminSaveAgentSettings(cap, auto, null, msg), t("saved")).catch(() => {}); loadTab(true);
+    }
+    else if (a === "chatswitch") {
+      await run(async () => { const r = await API.adminSetChat(el.dataset.on === "1"); S.chatOn = !!(CFG.CHAT_URL && r && r.on === true); }, t("saved")).catch(() => {}); loadTab(true);
     }
     else if (a === "fee") {
       const mo = S.data.money || {}, pct = el.dataset.k === "pct";

@@ -243,6 +243,8 @@
       adminCloseTask: (id, status) => rpc("admin_close_task", { p_id: id, p_status: status }),
       adminSetOwnerWhatsApp: (phone) => rpc("admin_set_owner_whatsapp", { p_phone: phone }),
       payInfo: () => rpc("pay_info"),
+      chatInfo: () => rpc("chat_info"),
+      adminSetChat: (on) => rpc("admin_set_chat", { p_on: !!on }),
       adminMoney: () => rpc("admin_money"),
       adminSetFees: (pct, instant) => rpc("admin_set_fees", { p_fee_pct: pct, p_instant_fee: instant }),
       adminSaveAgentSettings: (cap, autoSend, model, messagingOn) => rpc("admin_save_agent_settings", { p_cap: cap, p_auto_send: autoSend, p_model: model, p_messaging_on: messagingOn }),
@@ -576,6 +578,8 @@
             { id: 2, agent: "orchestrator", kind: "wa_handoff", title: "WhatsApp: client Ana asks for a person (…0101)", status: "open", created_at: day(-0.01), phone: "13055550101" }], open_tasks: 2 };
       },
       async adminCloseTask() {},
+      async chatInfo() { return store.get("wcia_demo_chat", null) || { on: true }; },
+      async adminSetChat(on) { const r = { on: !!on }; store.set("wcia_demo_chat", r); return r; },
       async payInfo() { return store.get("wcia_demo_pay", null) || { fee_pct: 12, instant_fee: 1.99, payments_on: false }; },
       async adminMoney() {
         const p = await this.payInfo(), db = load(), since = Date.now() - 30 * 864e5;
