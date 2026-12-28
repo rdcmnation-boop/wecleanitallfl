@@ -738,7 +738,7 @@
       '<button class="btn solid block" type="submit">' + esc(t("save")) + "</button></form>" +
       '<div class="card"><p class="label">' + icon("phone") + esc(t("install_app")) + '</p><p class="muted">' + esc(t("install_hint")) + "</p></div>" +
       '<div class="card"><p class="label">' + esc(t("help")) + '</p><div class="row gap"><a class="btn ghost small" href="' + tel(CFG.BUSINESS_PHONE) + '">' + icon("phone") + esc(t("call")) + "</a>" +
-      '<a class="btn wa small" target="_blank" rel="noopener noreferrer" href="' + esc(CFG.CHAT_URL) + '">' + icon("chat") + "Chat</a></div></div>" +
+      (CFG.CHAT_URL ? '<a class="btn wa small" target="_blank" rel="noopener noreferrer" href="' + esc(CFG.CHAT_URL) + '">' + icon("chat") + "Chat</a>" : "") + "</div></div>" +
       (S.me.isAdmin && S.data && S.data.dev ? '<div class="card"><p class="label">' + icon("shield") + esc(t("dev_title")) + '</p><p class="muted">' +
         esc(S.data.dev.this_device ? t("dev_this_yes") : t("dev_this_no")) + " " + esc(t("dev_count", { n: S.data.dev.active || 0 })) + '</p><div class="row gap">' +
         (S.data.dev.this_device ? '<button class="btn ghost small" data-act="devforget">' + esc(t("dev_forget")) + "</button>" : "") +
@@ -761,7 +761,7 @@
     const title = { pending: t("pending_title"), rejected: t("rejected_title"), suspended: t("suspended_title") }[w.status];
     return '<div class="banner ' + (w.status === "pending" ? "warn" : "bad") + '">' + icon("shield") + "<div><b>" + esc(title) + "</b><p>" + esc(w.status === "pending" ? t("pending_sub") : "") + "</p>" +
       (gaps.length ? '<p class="small">' + esc(t("profile_missing", { f: gaps.join(", ") })) + '</p><button class="btn solid small" data-act="tab" data-tab="profile">' + esc(t("complete_profile")) + "</button>" :
-        '<a class="btn wa small" target="_blank" rel="noopener noreferrer" href="' + esc(CFG.CHAT_URL) + '">' + icon("chat") + esc(t("contact_owner")) + "</a>") + "</div></div>";
+        (CFG.CHAT_URL ? '<a class="btn wa small" target="_blank" rel="noopener noreferrer" href="' + esc(CFG.CHAT_URL) + '">' + icon("chat") : '<a class="btn ghost small" href="' + esc(tel(CFG.BUSINESS_PHONE)) + '">' + icon("phone")) + esc(t("contact_owner")) + "</a>") + "</div></div>";
   }
   function vJobs() {
     const w = S.me.worker;

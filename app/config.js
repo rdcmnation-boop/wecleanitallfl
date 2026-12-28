@@ -24,7 +24,7 @@ window.WCIA_CONFIG = {
   DEEP_HOURLY: 55,
   MIN_JOB: 120,
   // Owner contact shown to customers and cleaners.
-  CHAT_URL: "https://charoncita-panel.onrender.com/c/c4aa9fca-0ba0-4010-a9a0-b8a8e1e3e6de", // business chat (Charoncita), opens in its own tab
+  CHAT_URL: "", // business chat link. Empty = Chat buttons hidden. Paused Dec 27 2026 until Charoncita is fixed (English).
   BUSINESS_PHONE: "9543209303",
   BUSINESS_EMAIL: "wecleanitallfl@gmail.com",
   APP_URL: "https://www.wecleanitallfl.com/"

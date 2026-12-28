@@ -52,7 +52,7 @@
     sign_in_as: "entra como", sign_in_role: "Entrar como {r}", signed_as: "Entraste como {r}",
     signed_other: "Esta cuenta es de {r}. Te llevamos a ese lado de la app.", out_as: "Cuenta de {r} · {name}",
     want_work_sub: "Personas y compañías · trabajo y carrera",
-    faq_w1_q: "¿Por qué no puedo ponerme activo?", faq_w1_a: "El dueño tiene que aprobar tu cuenta, y tu perfil necesita tus ZIP, tus servicios y tu teléfono. Si ya está completo, escríbenos por el chat.",
+    faq_w1_q: "¿Por qué no puedo ponerme activo?", faq_w1_a: "El dueño tiene que aprobar tu cuenta, y tu perfil necesita tus ZIP, tus servicios y tu teléfono. Si ya está completo, llámanos.",
     faq_w2_q: "¿Cómo recibo más ofertas?", faq_w2_a: "Agrega más ZIP y servicios en tu perfil, ponte activo cuando hay trabajo en tus zonas y cuida tus calificaciones.",
     faq_w3_q: "¿Cómo me pagan?", faq_w3_a: "Por ahora el pago de cada trabajo completado se coordina fuera de la app con We Clean It All. Escríbenos para conocer los días y la forma de pago.",
     faq_w4_q: "¿Qué hago si no puedo llegar a un trabajo?", faq_w4_a: "Avísale al cliente y a nosotros desde Mensajes lo antes posible.",
@@ -110,7 +110,7 @@
     signed_other: "This is a {r} account. We took you to that side of the app.", out_as: "{r} account · {name}",
     role_customer: "Client",
     want_work_sub: "Individuals & companies · jobs and a career",
-    faq_w1_q: "Why can't I go active?", faq_w1_a: "The owner has to approve your account, and your profile needs your ZIPs, services and phone. If it's complete, message us in the chat.",
+    faq_w1_q: "Why can't I go active?", faq_w1_a: "The owner has to approve your account, and your profile needs your ZIPs, services and phone. If it's complete, call us.",
     faq_w2_q: "How do I get more offers?", faq_w2_a: "Add more ZIPs and services to your profile, go active when your zones are busy, and keep your ratings high.",
     faq_w3_q: "How do I get paid?", faq_w3_a: "For now, pay for each completed job is arranged outside the app with We Clean It All. Message us for pay days and method.",
     faq_w4_q: "What if I can't make it to a job?", faq_w4_a: "Tell the customer and us from Messages as soon as you can.",
@@ -202,7 +202,7 @@
       const contact = (phone, text) => phone ? '<div class="row gap"><a class="btn wa small" target="_blank" rel="noopener" href="' + esc(wa(phone, text || "")) + '">' + icon("chat") + 'WhatsApp</a><a class="btn ghost small" href="' + esc(tel(phone)) + '">' + icon("phone") + esc(t("call")) + "</a></div>" : "";
       const rows = (m.items || []).map((x) => '<li class="mrow"><span class="mtag">' + icon(x.tag === "customer" ? "home" : "broom") + esc(t("tag_" + x.tag)) + "</span><b>" + esc(firstName(x.name)) + "</b><small>" +
         esc(t(r === "worker" ? "current_task" : "current_order", { code: x.code })) + "</small>" + contact(x.phone, x.text) + "</li>").join("");
-      const support = '<li class="mrow"><span class="mtag">' + icon("shield") + esc(t("tag_support")) + "</span><b>" + esc(t("support_name")) + "</b>" + '<div class="row gap"><a class="btn wa small" target="_blank" rel="noopener noreferrer" href="' + esc(CFG.CHAT_URL) + '">' + icon("chat") + 'Chat</a><a class="btn ghost small" href="' + esc(tel(CFG.BUSINESS_PHONE)) + '">' + icon("phone") + esc(t("call")) + "</a></div></li>";
+      const support = '<li class="mrow"><span class="mtag">' + icon("shield") + esc(t("tag_support")) + "</span><b>" + esc(t("support_name")) + "</b>" + '<div class="row gap">' + (CFG.CHAT_URL ? '<a class="btn wa small" target="_blank" rel="noopener noreferrer" href="' + esc(CFG.CHAT_URL) + '">' + icon("chat") + 'Chat</a>' : "") + '<a class="btn ghost small" href="' + esc(tel(CFG.BUSINESS_PHONE)) + '">' + icon("phone") + esc(t("call")) + "</a></div></li>";
       return '<div class="page" role="dialog" aria-modal="true" aria-label="' + esc(t("messages")) + '"><div class="page-top"><button class="round-btn" data-act="msgsclose" aria-label="' + esc(t("close")) + '">' + icon("x") + "</button></div>" +
         '<h1 class="page-title">' + esc(t("messages")) + "</h1>" +
         (m.loading ? loading() : '<ul class="mlist">' + (rows || (r !== "admin" ? '<li class="muted mrow">' + esc(t(r === "worker" ? "no_messages" : "no_messages_c")) + "</li>" : "")) + support + "</ul>") + "</div>";
@@ -385,7 +385,7 @@
       const r = role() === "worker" ? "worker" : "customer";
       return '<h1 class="title">' + esc(t("help_title")) + "</h1>" +
         '<section class="card"><p class="label">' + esc(t("help_contact")) + '</p><div class="row gap wrap-row">' +
-        '<a class="btn wa" target="_blank" rel="noopener noreferrer" href="' + esc(CFG.CHAT_URL) + '">' + icon("chat") + "Chat</a>" +
+        (CFG.CHAT_URL ? '<a class="btn wa" target="_blank" rel="noopener noreferrer" href="' + esc(CFG.CHAT_URL) + '">' + icon("chat") + "Chat</a>" : "") +
         '<a class="btn ghost" href="' + esc(tel(CFG.BUSINESS_PHONE)) + '">' + icon("phone") + esc(t("call")) + "</a>" +
         '<a class="btn ghost" href="mailto:' + esc(CFG.BUSINESS_EMAIL) + '">Email</a></div></section>' +
         '<h2 class="sub-h">' + esc(t("help_faq")) + '</h2><div class="faq">' +
