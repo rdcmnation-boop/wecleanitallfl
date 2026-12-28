@@ -204,6 +204,7 @@
         if (sys === "updates") return { activity: await API.adminActivity() };
         if (sys === "customers") return { customers: await API.adminCustomers() };
         if (sys === "agents") { const [agents, pending, log, ov] = await Promise.all([API.adminAgents(), API.adminPendingApprovals(), API.adminAgentLog(50), API.adminAgentOverview().catch(() => null)]); const money = await API.adminMoney().catch(() => null); return { agents, pending, log, ov, money }; }
+        if (sys === "sarah") return { sarah: await API.adminSarah().catch(() => null) };
         if (sys === "connectors") { const [stats, chat] = await Promise.all([API.adminStats(), API.chatInfo().catch(() => null)]); return { stats, chat }; }
         if (sys === "account") return { dev: S.me && S.me.isAdmin ? await API.deviceStatus().catch(() => null) : null };
         return {};
@@ -1284,6 +1285,9 @@
       if (a === "agmsg") msg = !st.messaging_on;
       await run(() => API.adminSaveAgentSettings(cap, auto, null, msg), t("saved")).catch(() => {}); loadTab(true);
     }
+    else if (a === "sarahswitch") { await run(() => API.adminSarahSwitch(el.dataset.on === "1"), t("saved")).catch(() => {}); loadTab(true); }
+    else if (a === "sarahstatus") { await run(() => API.adminSarahStatus(id, el.dataset.s), t("saved")).catch(() => {}); loadTab(true); }
+    else if (a === "sarahdelete") { if (!window.confirm(lang === "es" ? "¿Borrar esta solicitud para siempre?" : "Delete this request forever?")) return; await run(() => API.adminSarahDelete(id), t("saved")).catch(() => {}); loadTab(true); }
     else if (a === "chatswitch") {
       await run(async () => { const r = await API.adminSetChat(el.dataset.on === "1"); S.chatOn = !!(CFG.CHAT_URL && r && r.on === true); }, t("saved")).catch(() => {}); loadTab(true);
     }
