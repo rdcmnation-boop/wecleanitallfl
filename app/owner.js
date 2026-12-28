@@ -317,10 +317,10 @@
     }
 
     const SYS = [["launch", "check"], ["architecture", "grid"], ["improve", "bulb"], ["agents", "list"], ["updates", "bell"], ["customers", "users"], ["sarah", "chat"], ["connectors", "plug"], ["account", "user"]];
-    // Sarah: quote requests from the website assistant.
+    // Sarahcita: quote requests from the website assistant.
     function vSarah() {
       const es = L(), tr = (en, esTxt) => (es ? esTxt : en);
-      const r = S.data.sarah; if (!r) return S.data.loading ? loading() : '<section class="card"><p class="muted">' + esc(tr("Couldn't read Sarah's requests.", "No se pudieron leer las solicitudes de Sarah.")) + "</p></section>";
+      const r = S.data.sarah; if (!r) return S.data.loading ? loading() : '<section class="card"><p class="muted">' + esc(tr("Couldn't read Sarahcita's requests.", "No se pudieron leer las solicitudes de Sarahcita.")) + "</p></section>";
       const st = { new: tr("New", "Nueva"), contacted: tr("Contacted", "Contactada"), won: tr("Won", "Ganada"), closed: tr("Closed", "Cerrada") };
       const pushCard = () => {
         const p = S.data.push; if (!p || p === "hidden") return "";
@@ -331,7 +331,7 @@
           (p === "on" ? '<button class="btn solid small" data-act="pushtest">' + esc(tr("Send a test", "Enviar prueba")) + '</button><button class="btn ghost small" data-act="pushset" data-on="0">' + esc(tr("Turn off alerts", "Apagar alertas")) + "</button>" : "") + "</div></section>";
       };
       const act = (x, s) => '<button class="btn ghost small" data-act="sarahstatus" data-id="' + esc(x.id) + '" data-s="' + s + '">' + esc(st[s]) + "</button>";
-      return '<section class="card"><div class="ag-row"><div><b>Sarah · ' + esc(r.on ? tr("On", "Encendida") : tr("Off", "Apagada")) + "</b><small>" + esc(r.on ? tr("Visitors see her on the commercial page and in the app.", "Los visitantes la ven en la página comercial y en la app.") : tr("Visitors can't see her.", "Los visitantes no la ven.")) +
+      return '<section class="card"><div class="ag-row"><div><b>Sarahcita · ' + esc(r.on ? tr("On", "Encendida") : tr("Off", "Apagada")) + "</b><small>" + esc(r.on ? tr("Visitors see her on the commercial page and in the app.", "Los visitantes la ven en la página comercial y en la app.") : tr("Visitors can't see her.", "Los visitantes no la ven.")) +
         '</small></div><button class="btn ' + (r.on ? "ghost" : "solid") + ' small" style="white-space:nowrap;flex:none" data-act="sarahswitch" data-on="' + (r.on ? "0" : "1") + '">' + esc(r.on ? tr("Turn off", "Apagar") : tr("Turn on", "Encender")) + "</button></div></section>" +
         pushCard() +
         (r.requests.length ? r.requests.map((x) => '<section class="card"><p class="label">' + esc(x.name) + " · " + esc(st[x.status] || x.status) + '</p><p class="muted">' + esc(when(x.created_at)) + "</p><p>" + esc([x.business_type, x.city].join(" · ")) + "<br>" + esc(x.size + " " + tr("sq ft", "pies²") + " · " + x.often + " · " + x.best_time) + (x.notes ? "<br>" + esc(x.notes) : "") +
@@ -340,7 +340,7 @@
     }
     function vSystem(views) {
       const cur = S.sys || "launch", es = L();
-      const names = { launch: es ? "Lanzamiento" : "Launch", architecture: es ? "Arquitectura" : "Architecture", improve: es ? "Mejoras" : "Improvements", agents: es ? "Agentes" : "Agents", updates: es ? "Actualizaciones" : "Updates", customers: es ? "Clientes" : "Customers", sarah: "Sarah", connectors: t("tab_connectors"), account: t("tab_account") };
+      const names = { launch: es ? "Lanzamiento" : "Launch", architecture: es ? "Arquitectura" : "Architecture", improve: es ? "Mejoras" : "Improvements", agents: es ? "Agentes" : "Agents", updates: es ? "Actualizaciones" : "Updates", customers: es ? "Clientes" : "Customers", sarah: "Sarahcita", connectors: t("tab_connectors"), account: t("tab_account") };
       const body = { launch: vLaunch, architecture: vArchitecture, improve: vImprove, agents: vAgents, updates: vUpdates, customers: vCustomers, sarah: vSarah, connectors: views.connectors, account: views.account }[cur];
       return '<h1 class="title">' + esc(names[cur]) + "</h1>" +
         '<div class="sysnav">' + SYS.map(([k, ic]) => '<button class="' + (cur === k ? "on" : "") + '" data-act="sys" data-s="' + k + '">' + icon(ic) + "<span>" + esc(names[k]) + "</span></button>").join("") + "</div>" + body();

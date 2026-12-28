@@ -1,5 +1,5 @@
 // Offline shell for the installed app (home page). Never caches account data or API calls.
-const CACHE = "wcia-app-v26";
+const CACHE = "wcia-app-v27";
 const SHELL = ["/", "/app/app.css", "/app/app.js", "/app/time.js", "/app/api.js", "/app/owner.js", "/app/dash.js", "/app/i18n.js", "/app/learn.js", "/app/config.js", "/app/manifest.webmanifest", "/media/mark.svg", "/media/icon-180.png", "/media/icon-512.png"];
 
 self.addEventListener("install", (e) => {
@@ -23,7 +23,7 @@ self.addEventListener("fetch", (e) => {
 
 // Owner alerts. The push carries no data, so the text here is fixed and never shows a customer's details.
 self.addEventListener("push", (e) => {
-  e.waitUntil(self.registration.showNotification("WE CLEAN IT ALL", { body: "New request from Sarah. Open your owner panel.", icon: "/media/icon-180.png", tag: "sarah", renotify: true }));
+  e.waitUntil(self.registration.showNotification("WE CLEAN IT ALL", { body: "New request from Sarahcita. Open your owner panel.", icon: "/media/icon-180.png", tag: "sarah", renotify: true }));
 });
 self.addEventListener("notificationclick", (e) => {
   e.notification.close();
