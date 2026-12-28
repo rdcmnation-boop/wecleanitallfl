@@ -738,7 +738,7 @@
       '<button class="btn solid block" type="submit">' + esc(t("save")) + "</button></form>" +
       '<div class="card"><p class="label">' + icon("phone") + esc(t("install_app")) + '</p><p class="muted">' + esc(t("install_hint")) + "</p></div>" +
       '<div class="card"><p class="label">' + esc(t("help")) + '</p><div class="row gap"><a class="btn ghost small" href="' + tel(CFG.BUSINESS_PHONE) + '">' + icon("phone") + esc(t("call")) + "</a>" +
-      '<a class="btn wa small" target="_blank" rel="noopener" href="' + wa(CFG.BUSINESS_PHONE, "") + '">' + icon("chat") + "WhatsApp</a></div></div>" +
+      '<a class="btn wa small" target="_blank" rel="noopener noreferrer" href="' + esc(CFG.CHAT_URL) + '">' + icon("chat") + "Chat</a></div></div>" +
       (S.me.isAdmin && S.data && S.data.dev ? '<div class="card"><p class="label">' + icon("shield") + esc(t("dev_title")) + '</p><p class="muted">' +
         esc(S.data.dev.this_device ? t("dev_this_yes") : t("dev_this_no")) + " " + esc(t("dev_count", { n: S.data.dev.active || 0 })) + '</p><div class="row gap">' +
         (S.data.dev.this_device ? '<button class="btn ghost small" data-act="devforget">' + esc(t("dev_forget")) + "</button>" : "") +
