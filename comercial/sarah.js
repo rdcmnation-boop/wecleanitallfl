@@ -3,6 +3,8 @@
 (function () {
   "use strict";
   var C = window.WCIA_CONFIG || {}, T = window.SARAH_TEST || null, PHONE = "954-320-9303", EMAIL = "wecleanitallfl@gmail.com";
+  // In the app (data-embed) there is no floating button: the app shows its own and calls SARAH.open().
+  var EMBED = !!(document.currentScript && document.currentScript.dataset.embed);
   function rpc(fn, body) {
     if (T) return T(fn, body);
     return fetch(C.SUPABASE_URL + "/rest/v1/rpc/" + fn, { method: "POST", headers: { apikey: C.SUPABASE_ANON_KEY, "Content-Type": "application/json" }, body: JSON.stringify(body || {}) })
@@ -100,7 +102,7 @@
     say(A[{ Services: "services", Areas: "areas", "Talk to a person": "person" }[x] || hit || "unknown"], START);
   }
   var CSS = "#sarah-btn{position:fixed;right:16px;bottom:calc(90px + env(safe-area-inset-bottom,0px));z-index:46;min-height:50px;padding:0 20px;border:0;border-radius:25px;background:#a2ea4f;color:#0a1405;font:700 15px Montserrat,sans-serif;cursor:pointer}" +
-    "#sarah{margin:0;padding:0;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;width:min(390px,calc(100vw - 32px));height:min(640px,calc(100dvh - 90px));display:flex;flex-direction:column;background:#08110b;color:#f2f3f1;border:1px solid #a2ea4f;border-radius:18px;overflow:hidden;font:16px/1.5 'Source Sans 3',system-ui,sans-serif}" +
+    "#sarah{margin:0;padding:0;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:90;width:min(390px,calc(100vw - 32px));height:min(640px,calc(100dvh - 90px));display:flex;flex-direction:column;background:#08110b;color:#f2f3f1;border:1px solid #a2ea4f;border-radius:18px;overflow:hidden;font:16px/1.5 'Source Sans 3',system-ui,sans-serif}" +
     "#sarah[hidden],#sarah-btn[hidden]{display:none}#sarah .h{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid rgba(162,234,79,.26)}#sarah .h div{flex:1}#sarah h2{margin:0;font:700 18px/1.2 Montserrat,sans-serif}#sarah .h p{margin:2px 0 0;color:#a6b5aa;font-size:14px}" +
     "#sarah button{min-height:44px;padding:0 15px;border:1px solid #a2ea4f;border-radius:22px;background:none;color:#f2f3f1;font:600 15px 'Source Sans 3',system-ui,sans-serif;cursor:pointer}#sarah button.go{background:#a2ea4f;color:#0a1405}" +
     "#sarah .l{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:9px;background:#030605}#sarah .m{max-width:86%;padding:10px 14px;border-radius:16px;white-space:pre-line;overflow-wrap:anywhere}#sarah .s{align-self:flex-start;background:#122017}#sarah .u{align-self:flex-end;background:#a2ea4f;color:#0a1405}" +
@@ -110,7 +112,9 @@
     b.id = "sarah-btn"; b.type = x.type = "button"; box = el("section"); box.id = "sarah"; box.hidden = true; box.setAttribute("aria-label", "Chat with Sarah");
     n.append(el("h2", "", "Sarah"), el("p", "", "Virtual assistant")); h.append(n, x); L = el("div", "l"); L.setAttribute("role", "log"); L.setAttribute("aria-live", "polite"); K = el("div", "k");
     I = el("input"); I.maxLength = 300; I.placeholder = "Type your message"; I.setAttribute("aria-label", "Your message"); I.autocomplete = "off"; f.append(I, g); box.append(h, L, K, f); document.body.append(st, b, box);
-    function open(o) { box.hidden = !o; b.hidden = o; if (o && !log.length) say("Hello! I'm Sarah, the virtual assistant for WE CLEAN IT ALL. We clean businesses in Broward and Miami-Dade.\n\nHow can I help you?", START); (o ? I : b).focus({ preventScroll: true }); }
+    function open(o) { box.hidden = !o; b.hidden = o || EMBED; if (o && !log.length) say("Hello! I'm Sarah, the virtual assistant for WE CLEAN IT ALL. We clean businesses in Broward and Miami-Dade.\n\nHow can I help you?", START); if (o || !EMBED) (o ? I : b).focus({ preventScroll: true }); }
+    if (EMBED) b.hidden = true;
+    window.SARAH = { on: true, open: function () { open(true); } };
     b.addEventListener("click", function () { open(true); }); x.addEventListener("click", function () { open(false); });
     box.addEventListener("keydown", function (e) { if (e.key === "Escape") open(false); });
     f.addEventListener("submit", function (e) { e.preventDefault(); var v = I.value; I.value = ""; hear(v); });
@@ -119,7 +123,9 @@
   var btn = null;
   function check() {
     if (document.hidden || (!T && !C.SUPABASE_URL)) return;
-    rpc("sarah_info").then(function (r) { var on = !!(r && r.on === true); if (on && !btn) btn = build(); else if (btn) { if (!on) { btn.hidden = true; box.hidden = true; } else if (box.hidden) btn.hidden = false; } }).catch(function () {});
+    rpc("sarah_info").then(function (r) { var on = !!(r && r.on === true); var was = !!(window.SARAH && window.SARAH.on);
+      if (on && !btn) btn = build(); else if (btn) { window.SARAH.on = on; if (!on) { btn.hidden = true; box.hidden = true; } else if (box.hidden) btn.hidden = EMBED; }
+      if (on !== was) window.dispatchEvent(new Event("sarah")); }).catch(function () {});
   }
   check(); setInterval(check, 60000); document.addEventListener("visibilitychange", check);
 })();

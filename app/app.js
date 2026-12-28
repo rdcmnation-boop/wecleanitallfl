@@ -151,7 +151,7 @@
   };
   const APP_VERSION = "2026.11.2k";
   let DASH = null;
-  const DD = () => DASH || (DASH = window.WCIA_DASH({ t, esc, icon, money, when, svcName, S, CFG, wa, tel, stars, empty, loading, jobTimer, statusBanner, reviewsPanel, role, brainCard, store, tile, lang: () => lang, version: APP_VERSION }));
+  const DD = () => DASH || (DASH = window.WCIA_DASH({ t, esc, icon, money, when, svcName, S, CFG, wa, tel, stars, empty, loading, jobTimer, statusBanner, reviewsPanel, role, brainCard, store, tile, sarahBtn, lang: () => lang, version: APP_VERSION }));
   // Screens a role can open (tab bar + side menu + sub-screens), so a saved screen is restored after a reload.
   const SCREENS = { customer: ["book", "orders", "account", "learn", "help", "cleaners"], worker: ["dash", "myjobs", "earnings", "ratings", "account", "profile", "learn", "help"], admin: ["panel", "bookings", "workers", "system", "analytics", "learn", "account", "connectors"] };
   function startRole() {
@@ -238,6 +238,9 @@
       try { await API.adminPushAdd(sub.endpoint); } catch (e) { await sub.unsubscribe().catch(() => {}); throw e; } // never say "on" when the server did not save it
     } else { const sub = await reg.pushManager.getSubscription(); if (sub) { await API.adminPushRemove(sub.endpoint); await sub.unsubscribe(); } }
   }
+  // Sarah takes quote requests, so only customers see her button.
+  const sarahBtn = (cls) => window.SARAH && window.SARAH.on && role() === "customer" ? '<button type="button" class="btn solid ' + cls + '" data-act="sarah">' + icon("chat") + "Sarah</button>" : "";
+  window.addEventListener("sarah", () => { if (S.me && S.screen === "app" && !(document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) render(); });
   async function refreshChat() {
     if (document.hidden) return;
     const r = await API.chatInfo().catch(() => null); if (!r) return;
@@ -769,7 +772,7 @@
       '<button class="btn solid block" type="submit">' + esc(t("save")) + "</button></form>" +
       '<div class="card"><p class="label">' + icon("phone") + esc(t("install_app")) + '</p><p class="muted">' + esc(t("install_hint")) + "</p></div>" +
       '<div class="card"><p class="label">' + esc(t("help")) + '</p><div class="row gap"><a class="btn ghost small" href="' + tel(CFG.BUSINESS_PHONE) + '">' + icon("phone") + esc(t("call")) + "</a>" +
-      (S.chatOn ? '<a class="btn wa small" target="_blank" rel="noopener noreferrer" href="' + esc(CFG.CHAT_URL) + '">' + icon("chat") + "Chat</a>" : "") + "</div></div>" +
+      (S.chatOn ? '<a class="btn wa small" target="_blank" rel="noopener noreferrer" href="' + esc(CFG.CHAT_URL) + '">' + icon("chat") + "Chat</a>" : "") + sarahBtn("small") + "</div></div>" +
       (S.me.isAdmin && S.data && S.data.dev ? '<div class="card"><p class="label">' + icon("shield") + esc(t("dev_title")) + '</p><p class="muted">' +
         esc(S.data.dev.this_device ? t("dev_this_yes") : t("dev_this_no")) + " " + esc(t("dev_count", { n: S.data.dev.active || 0 })) + '</p><div class="row gap">' +
         (S.data.dev.this_device ? '<button class="btn ghost small" data-act="devforget">' + esc(t("dev_forget")) + "</button>" : "") +
@@ -1304,6 +1307,7 @@
     }
     else if (a === "pushset") { await run(() => pushSet(el.dataset.on === "1"), t("saved")).catch(() => {}); loadTab(true); }
     else if (a === "pushtest") { await run(() => API.adminPushTest(), lang === "es" ? "Prueba enviada. Mira tu teléfono." : "Test sent. Check your phone.").catch(() => {}); }
+    else if (a === "sarah") { if (window.SARAH && window.SARAH.on) window.SARAH.open(); }
     else if (a === "sarahswitch") { await run(() => API.adminSarahSwitch(el.dataset.on === "1"), t("saved")).catch(() => {}); loadTab(true); }
     else if (a === "sarahstatus") { await run(() => API.adminSarahStatus(id, el.dataset.s), t("saved")).catch(() => {}); loadTab(true); }
     else if (a === "sarahdelete") { if (!window.confirm(lang === "es" ? "¿Borrar esta solicitud para siempre?" : "Delete this request forever?")) return; await run(() => API.adminSarahDelete(id), t("saved")).catch(() => {}); loadTab(true); }

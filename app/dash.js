@@ -134,7 +134,7 @@
   const N_ICON = { job_offer: "spark", booking_assigned: "user", job_assigned: "calendar", cleaner_on_way: "nav", job_started: "clock", booking_completed: "check", booking_cancelled: "x", worker_approved: "shield" };
 
   window.WCIA_DASH = function (c) {
-    const { t, esc, icon, money, when, svcName, S, CFG, wa, tel, empty, loading, jobTimer, statusBanner, reviewsPanel, role, brainCard, store, tile } = c;
+    const { t, esc, icon, money, when, svcName, S, CFG, wa, tel, empty, loading, jobTimer, statusBanner, reviewsPanel, role, brainCard, store, tile, sarahBtn } = c;
     const L = () => c.lang() === "es";
     const loc = () => (L() ? "es-US" : "en-US");
     const has = (k) => !!(I.es[k] || I.en[k]);
@@ -202,7 +202,7 @@
       const contact = (phone, text) => phone ? '<div class="row gap"><a class="btn wa small" target="_blank" rel="noopener" href="' + esc(wa(phone, text || "")) + '">' + icon("chat") + 'WhatsApp</a><a class="btn ghost small" href="' + esc(tel(phone)) + '">' + icon("phone") + esc(t("call")) + "</a></div>" : "";
       const rows = (m.items || []).map((x) => '<li class="mrow"><span class="mtag">' + icon(x.tag === "customer" ? "home" : "broom") + esc(t("tag_" + x.tag)) + "</span><b>" + esc(firstName(x.name)) + "</b><small>" +
         esc(t(r === "worker" ? "current_task" : "current_order", { code: x.code })) + "</small>" + contact(x.phone, x.text) + "</li>").join("");
-      const support = '<li class="mrow"><span class="mtag">' + icon("shield") + esc(t("tag_support")) + "</span><b>" + esc(t("support_name")) + "</b>" + '<div class="row gap">' + (S.chatOn ? '<a class="btn wa small" target="_blank" rel="noopener noreferrer" href="' + esc(CFG.CHAT_URL) + '">' + icon("chat") + 'Chat</a>' : "") + '<a class="btn ghost small" href="' + esc(tel(CFG.BUSINESS_PHONE)) + '">' + icon("phone") + esc(t("call")) + "</a></div></li>";
+      const support = '<li class="mrow"><span class="mtag">' + icon("shield") + esc(t("tag_support")) + "</span><b>" + esc(t("support_name")) + "</b>" + '<div class="row gap">' + (S.chatOn ? '<a class="btn wa small" target="_blank" rel="noopener noreferrer" href="' + esc(CFG.CHAT_URL) + '">' + icon("chat") + 'Chat</a>' : "") + sarahBtn("small") + '<a class="btn ghost small" href="' + esc(tel(CFG.BUSINESS_PHONE)) + '">' + icon("phone") + esc(t("call")) + "</a></div></li>";
       return '<div class="page" role="dialog" aria-modal="true" aria-label="' + esc(t("messages")) + '"><div class="page-top"><button class="round-btn" data-act="msgsclose" aria-label="' + esc(t("close")) + '">' + icon("x") + "</button></div>" +
         '<h1 class="page-title">' + esc(t("messages")) + "</h1>" +
         (m.loading ? loading() : '<ul class="mlist">' + (rows || (r !== "admin" ? '<li class="muted mrow">' + esc(t(r === "worker" ? "no_messages" : "no_messages_c")) + "</li>" : "")) + support + "</ul>") + "</div>";
@@ -385,7 +385,7 @@
       const r = role() === "worker" ? "worker" : "customer";
       return '<h1 class="title">' + esc(t("help_title")) + "</h1>" +
         '<section class="card"><p class="label">' + esc(t("help_contact")) + '</p><div class="row gap wrap-row">' +
-        (S.chatOn ? '<a class="btn wa" target="_blank" rel="noopener noreferrer" href="' + esc(CFG.CHAT_URL) + '">' + icon("chat") + "Chat</a>" : "") +
+        (S.chatOn ? '<a class="btn wa" target="_blank" rel="noopener noreferrer" href="' + esc(CFG.CHAT_URL) + '">' + icon("chat") + "Chat</a>" : "") + sarahBtn("") +
         '<a class="btn ghost" href="' + esc(tel(CFG.BUSINESS_PHONE)) + '">' + icon("phone") + esc(t("call")) + "</a>" +
         '<a class="btn ghost" href="mailto:' + esc(CFG.BUSINESS_EMAIL) + '">Email</a></div></section>' +
         '<h2 class="sub-h">' + esc(t("help_faq")) + '</h2><div class="faq">' +
