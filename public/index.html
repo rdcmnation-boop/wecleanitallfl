@@ -12,6 +12,30 @@
 <p>Tap the chat icon to start. Please do not send passwords, codes or card numbers.</p>
 <p>Prefer to talk? Call or text <a style="color:#a2ea4f" href="tel:+19543209303">954-320-9303</a>.</p>
 </main>
-<script src="https://charoncita-panel.onrender.com/w.js" data-b="c4aa9fca-0ba0-4010-a9a0-b8a8e1e3e6de" defer></script>
+<p id="st" style="padding:0 24px;color:#a6b5aa;font-size:15px" aria-live="polite">Cargando el chat... puede tardar hasta un minuto.</p>
+<script>
+// Test page only: says on screen why the chat does or does not appear. Sends nothing anywhere.
+(function(){
+  var H='charoncita-panel.onrender.com',log=[],loaded=false,failed=false,st=document.getElementById('st'),t0=Date.now();
+  var of=window.fetch;
+  window.fetch=function(u){var a=arguments,p=String(u&&u.url||u).split('?')[0].slice(0,90);
+    return of.apply(this,a).then(function(r){log.push(r.status+' '+p);return r},function(e){log.push('BLOQUEADO '+p);throw e})};
+  addEventListener('error',function(e){if(e.message)log.push('ERROR '+e.message.slice(0,120))});
+  addEventListener('unhandledrejection',function(e){log.push('ERROR '+String(e.reason).slice(0,120))});
+  window.__chatLoad=function(){loaded=true};window.__chatFail=function(){failed=true};
+  var iv=setInterval(function(){
+    var s=Math.round((Date.now()-t0)/1000),extra=[].filter.call(document.body.children,function(n){return ['MAIN','SCRIPT','P','STYLE'].indexOf(n.tagName)<0});
+    var vis=extra.some(function(n){var r=n.getBoundingClientRect();return n.shadowRoot||r.width>0||n.querySelector('*')});
+    var m='';
+    if(vis)m='Codigo A: el chat cargo ('+s+' s).';
+    else if(failed)m='Codigo B: el servidor de Charoncita no entrego el script.';
+    else if(loaded&&s>=20)m='Codigo C: el script cargo, pero Charoncita no mostro el chat en esta direccion.';
+    else if(s>=90)m='Codigo D: el servidor de Charoncita no respondio en 90 s.';
+    if(m){st.textContent=m+(log.length?' | '+log.slice(0,4).join(' | '):'');clearInterval(iv)}
+    else st.textContent='Cargando el chat... '+s+' s';
+  },1000);
+})();
+</script>
+<script src="https://charoncita-panel.onrender.com/w.js" data-b="c4aa9fca-0ba0-4010-a9a0-b8a8e1e3e6de" defer onload="__chatLoad()" onerror="__chatFail()"></script>
 </body>
 </html>
