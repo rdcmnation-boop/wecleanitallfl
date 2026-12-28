@@ -761,7 +761,7 @@
     const title = { pending: t("pending_title"), rejected: t("rejected_title"), suspended: t("suspended_title") }[w.status];
     return '<div class="banner ' + (w.status === "pending" ? "warn" : "bad") + '">' + icon("shield") + "<div><b>" + esc(title) + "</b><p>" + esc(w.status === "pending" ? t("pending_sub") : "") + "</p>" +
       (gaps.length ? '<p class="small">' + esc(t("profile_missing", { f: gaps.join(", ") })) + '</p><button class="btn solid small" data-act="tab" data-tab="profile">' + esc(t("complete_profile")) + "</button>" :
-        '<a class="btn wa small" target="_blank" rel="noopener" href="' + wa(CFG.BUSINESS_PHONE, t("wa_msg_worker", { name: "" }) + " " + S.me.profile.full_name) + '">' + icon("chat") + esc(t("contact_owner")) + "</a>") + "</div></div>";
+        '<a class="btn wa small" target="_blank" rel="noopener noreferrer" href="' + esc(CFG.CHAT_URL) + '">' + icon("chat") + esc(t("contact_owner")) + "</a>") + "</div></div>";
   }
   function vJobs() {
     const w = S.me.worker;
