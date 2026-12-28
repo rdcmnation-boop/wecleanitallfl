@@ -10,6 +10,7 @@ Live at https://www.wecleanitallfl.com (wecleanitallfl.com forwards there). The 
 - `media/og-card.jpg`: preview image shown when the link is shared
 - `media/icon-*.png`, `favicon.ico`: browser and phone icons
 - `CNAME`: custom domain for GitHub Pages
+- `sunrise/`, `warehouses/`, `schools/`, `government/` (each with a Spanish copy in `es/`): plain service pages that show everything without JavaScript, styled by `comercial/pages.css`; `node --test` checks them (no JS, sitemap, brand and claim rules, links)
 - `app/`: the marketplace app (customers, cleaners, owner) at /app/ — see `marketplace/README.md`
 - `marketplace/supabase/`: database schema, security tests and Phase 2 connectors
 
