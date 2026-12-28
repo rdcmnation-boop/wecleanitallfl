@@ -26,8 +26,6 @@ window.WCIA_CONFIG = {
   // Owner contact shown to customers and cleaners.
   CHAT_URL: "https://charoncita-panel.onrender.com/c/c4aa9fca-0ba0-4010-a9a0-b8a8e1e3e6de", // business chat (Charoncita), opens in its own tab
   BUSINESS_PHONE: "9543209303",
-  // Public half of the key that signs phone alerts (made at launch). Empty = the phone alert button is hidden.
-  VAPID_PUBLIC: "",
   BUSINESS_EMAIL: "wecleanitallfl@gmail.com",
   APP_URL: "https://www.wecleanitallfl.com/"
 };

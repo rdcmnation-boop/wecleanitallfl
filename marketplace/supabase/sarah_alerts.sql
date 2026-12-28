@@ -13,11 +13,32 @@ create or replace function public._push_host_ok(p text) returns boolean language
 
 create or replace function public._sarah_push(p_kind text) returns void language plpgsql security definer set search_path = public as $$
 begin
-  if not exists (select 1 from public.push_devices) then return; end if;
+  if p_kind <> 'setup' and not exists (select 1 from public.push_devices) then return; end if;
   perform net.http_post(url := 'https://fqajygzjteauxornipva.supabase.co/functions/v1/sarah-alert',
     headers := jsonb_build_object('Content-Type', 'application/json', 'x-cron-secret', (select decrypted_secret from vault.decrypted_secrets where name = 'notify_cron_secret')),
     body := jsonb_build_object('kind', p_kind));
 end $$;
+
+-- The key that signs alerts. The sarah-alert function makes it once and it stays in Vault: no person ever handles it.
+create or replace function public.push_key_get() returns jsonb language sql security definer set search_path = public, vault as $$
+  select jsonb_build_object('pub', split_part(decrypted_secret, ' ', 1), 'priv', split_part(decrypted_secret, ' ', 2)) from vault.decrypted_secrets where name = 'sarah_push_key'; $$;
+create or replace function public.push_key_init(p_pub text, p_priv text) returns void language plpgsql security definer set search_path = public, vault as $$
+begin
+  if p_pub is null or p_priv is null or p_pub !~ '^[A-Za-z0-9_-]{87}$' or p_priv !~ '^[A-Za-z0-9_-]{43}$' then raise exception 'invalid_key'; end if;
+  perform pg_advisory_xact_lock(hashtext('sarah_push_key'));
+  if not exists (select 1 from vault.decrypted_secrets where name = 'sarah_push_key') then
+    perform vault.create_secret(p_pub || ' ' || p_priv, 'sarah_push_key', 'Signs owner alerts (sarah-alert)');
+  end if;
+end $$;
+-- The owner's phone needs the public half only.
+create or replace function public.admin_push_key() returns text language plpgsql stable security definer set search_path = public, vault as $$
+begin
+  if not coalesce(public.is_admin(), false) then raise exception 'admin_only'; end if;
+  return (select split_part(decrypted_secret, ' ', 1) from vault.decrypted_secrets where name = 'sarah_push_key');
+end $$;
+revoke all on function public.push_key_get(), public.push_key_init(text, text), public.admin_push_key() from public, anon, authenticated;
+grant execute on function public.push_key_get(), public.push_key_init(text, text) to service_role;
+grant execute on function public.admin_push_key() to authenticated;
 
 -- A failed alert must never lose the customer's request.
 create or replace function public._sarah_alert() returns trigger language plpgsql security definer set search_path = public as $$

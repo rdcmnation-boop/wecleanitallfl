@@ -248,6 +248,7 @@
       adminPushAdd: (e) => rpc("admin_push_add", { p_endpoint: e }),
       adminPushRemove: (e) => rpc("admin_push_remove", { p_endpoint: e }),
       adminPushTest: () => rpc("admin_push_test"),
+      adminPushKey: () => rpc("admin_push_key"),
       adminSarahSwitch: (on) => rpc("admin_sarah_switch", { p_on: !!on }),
       adminSarahStatus: (id, status) => rpc("admin_sarah_status", { p_id: id, p_status: status }),
       adminSarahDelete: (id) => rpc("admin_sarah_delete", { p_id: id }),
@@ -585,7 +586,7 @@
             { id: 2, agent: "orchestrator", kind: "wa_handoff", title: "WhatsApp: client Ana asks for a person (…0101)", status: "open", created_at: day(-0.01), phone: "13055550101" }], open_tasks: 2 };
       },
       async adminCloseTask() {},
-      async adminPushAdd() {}, async adminPushRemove() {}, async adminPushTest() {},
+      async adminPushAdd() {}, async adminPushRemove() {}, async adminPushTest() {}, async adminPushKey() { return null; },
       async adminSarah() { need(isAdmin(load()), "admin_only"); return store.get("wcia_demo_sarah", null) || { on: false, requests: [{ id: "demo1", created_at: now(), business_type: "Office", city: "Sunrise", size: "5,000 to 20,000", often: "Weekly", best_time: "Evenings or nights", name: "Sample Customer", phone: "9545550123", notes: "", status: "new" }] }; },
       async adminSarahSwitch(on) { const r = await this.adminSarah(); r.on = !!on; store.set("wcia_demo_sarah", r); return { on: r.on }; },
       async adminSarahStatus(id, status) { const r = await this.adminSarah(); r.requests.forEach((x) => { if (x.id === id) x.status = status; }); store.set("wcia_demo_sarah", r); },

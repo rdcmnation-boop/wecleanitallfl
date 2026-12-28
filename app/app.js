@@ -223,7 +223,7 @@
   // Pages left open follow the owner's chat switch: checked every minute and when the app comes back to the screen.
   // Phone alerts for the owner. "none" = this browser can't (on iPhone: only from the Home Screen app).
   async function pushState() {
-    if (!CFG.VAPID_PUBLIC) return "hidden";
+    S.pushKey = await API.adminPushKey().catch(() => null); if (!S.pushKey) return "hidden";
     if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) return "none";
     if (Notification.permission === "denied") return "blocked";
     const reg = await navigator.serviceWorker.getRegistration("/").catch(() => null);
@@ -233,7 +233,7 @@
     const reg = await navigator.serviceWorker.ready;
     if (on) {
       if (await Notification.requestPermission() !== "granted") throw new Error("push_blocked");
-      const key = Uint8Array.from(atob(CFG.VAPID_PUBLIC.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+      const key = Uint8Array.from(atob(S.pushKey.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
       const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
       try { await API.adminPushAdd(sub.endpoint); } catch (e) { await sub.unsubscribe().catch(() => {}); throw e; } // never say "on" when the server did not save it
     } else { const sub = await reg.pushManager.getSubscription(); if (sub) { await API.adminPushRemove(sub.endpoint); await sub.unsubscribe(); } }
