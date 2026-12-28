@@ -353,8 +353,24 @@
     return header() + demoBanner() + '<main class="wrap public">' + body + "</main>";
   }
   function field(name, label, type, attrs, hint, value) {
-    return '<label class="field"><span>' + esc(label) + '</span><input name="' + name + '" type="' + type + '" ' + (attrs || "") +
-      (value != null ? ' value="' + esc(value) + '"' : "") + ">" + (hint ? "<small>" + esc(hint) + "</small>" : "") + "</label>";
+    const input = '<input name="' + name + '" type="' + type + '" ' + (attrs || "") + (value != null ? ' value="' + esc(value) + '"' : "") + ">";
+    // Password boxes get an eye button that shows or hides what was typed.
+    const box = type === "password"
+      ? '<span class="pw-wrap">' + input + '<button type="button" class="pw-eye" data-act="pweye" aria-label="' + esc(t("show_password")) + '" aria-pressed="false">' + EYE + "</button></span>"
+      : input;
+    return '<label class="field"><span>' + esc(label) + "</span>" + box + (hint ? "<small>" + esc(hint) + "</small>" : "") + "</label>";
+  }
+  const EYE = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const EYE_OFF = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.9 10.9 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7a10.6 10.6 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+  function togglePw(btn) {
+    const inp = btn.parentNode.querySelector("input");
+    if (!inp) return;
+    const show = inp.type === "password";
+    inp.type = show ? "text" : "password";
+    btn.setAttribute("aria-pressed", show ? "true" : "false");
+    btn.setAttribute("aria-label", t(show ? "hide_password" : "show_password"));
+    btn.innerHTML = show ? EYE_OFF : EYE;
+    inp.focus();
   }
   function seg(name, opts, cur) {
     return '<div class="seg" role="radiogroup">' + opts.map(([v, l]) =>
@@ -1206,6 +1222,7 @@
     const a = el.dataset.act, id = el.dataset.id;
     if (el.tagName === "A") return;
     e.preventDefault();
+    if (a === "pweye") { togglePw(el); return; }
     if (a === "lang") { lang = lang === "es" ? "en" : "es"; store.set("wcia_lang", lang); document.documentElement.lang = lang; render(); }
     else if (a === "auth") { S.authRole = el.dataset.role; S.form.kind = "individual"; S.screen = "signup"; render(); }
     else if (a === "signin") { S.signinAs = el.dataset.as || (S.screen === "signup" ? S.authRole : S.screen === "forgot" ? S.signinAs : null); S.screen = "signin"; render(); }
