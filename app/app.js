@@ -91,7 +91,9 @@
   function errMsg(e) {
     if (S.screen === "mfa") return t("mfa_wrong");
     const c = (e && (e.code || e.message)) || "";
+    if (S.screen === "newpass" && c === "invalid") return t("mfa_wrong");
     const map = {
+      aal: t("mfa_login_sub"), new: lang === "es" ? "Usa una contraseña diferente a la anterior." : "Use a password you haven't used here before.",
       invalid_credentials: lang === "es" ? "Correo o contraseña incorrectos." : "Wrong email or password.",
       invalid: lang === "es" ? "Correo o contraseña incorrectos." : "Wrong email or password.",
       user_already_exists: lang === "es" ? "Ese correo ya tiene cuenta. Entra." : "That email already has an account. Sign in.",
@@ -1482,7 +1484,13 @@
       } else if (kind === "forgot") {
         await run(() => API.resetPassword(d.email.trim()), t("reset_sent")); S.screen = "signin"; render();
       } else if (kind === "newpass") {
-        await run(() => API.setPassword(d.password), t("saved")); S.me = await API.me(); afterLogin();
+        try { await run(() => API.setPassword(d.password, d.code), t("saved")); }
+        catch (err) {
+          const now = root.querySelector('form[data-form="newpass"]'); // add the code box without clearing the password
+          if (err.code === "aal" && now && !now.elements.code) { now.querySelector("button[type=submit]").insertAdjacentHTML("beforebegin", field("code", t("mfa_code"), "text", 'required inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6"')); now.elements.code.focus(); }
+          return;
+        }
+        S.me = await API.me(); afterLogin();
       } else if (kind === "mfa") {
         await run(() => API.mfaVerify(S.mfa.factorId, d.code, !!d.remember));
         S.me = await API.me(); S.mfa = null; startRole();

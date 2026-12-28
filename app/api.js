@@ -70,7 +70,7 @@
     const redirect = encodeURIComponent(CFG.APP_URL || location.href.split("#")[0]);
 
     // Email confirmation / password recovery links land here with tokens in the URL hash.
-    let recovery = false;
+    let recovery = false, stepped = false;
     (function readHash() {
       const h = new URLSearchParams(location.hash.replace(/^#/, ""));
       if (h.get("access_token") && h.get("refresh_token")) {
@@ -142,7 +142,9 @@
           method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify({ email })
         });
       },
-      async setPassword(password) {
+      // Accounts with 2-step verification must prove the code first; an email link alone can't change their password.
+      async setPassword(password, code) {
+        if (code && !stepped) { const st = await this.mfaStatus(); if (st.verified[0]) await this.mfaVerify(st.verified[0].id, code); stepped = true; }
         const t = await token();
         await raw("/auth/v1/user", { method: "PUT", headers: { apikey: KEY, Authorization: "Bearer " + t, "Content-Type": "application/json" }, body: JSON.stringify({ password }) });
         recovery = false;
