@@ -219,7 +219,18 @@
     if (S.tab === tab) render();
   }
   async function loadNotes() { try { S.notes = await API.notifications(); } catch (e) { S.notes = []; } renderBell(); }
+  // Pages left open follow the owner's chat switch: checked every minute and when the app comes back to the screen.
+  async function refreshChat() {
+    if (document.hidden) return;
+    const r = await API.chatInfo().catch(() => null); if (!r) return;
+    const on = !!(CFG.CHAT_URL && r.on === true); if (on === !!S.chatOn) return;
+    S.chatOn = on;
+    if (!on) root.querySelectorAll('a[href="' + CFG.CHAT_URL + '"]').forEach((e) => { e.hidden = true; e.style.display = "none"; }); // hide at once, without touching what the person is typing
+  }
   function poll() {
+    setInterval(refreshChat, 60000);
+    document.addEventListener("visibilitychange", refreshChat);
+    window.addEventListener("pageshow", refreshChat);
     setInterval(() => {
       if (document.hidden || !S.me || S.busy || S.screen !== "app") return;
       if (document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
