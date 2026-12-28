@@ -291,6 +291,7 @@
         ["Remember this device (owner) is live", "Recordar dispositivo (dueño) activo"],
         ["4 agent decisions made: routine + support replies send alone, Claude Haiku 5.5 capped at $10/month, agents go live in 3 steps, logs kept 1 year", "4 decisiones tomadas: avisos de rutina y respuestas de soporte salen solos, Claude Haiku 5.5 con tope de $10 al mes, agentes en 3 etapas, registros por 1 año"],
         ["DoorDash-style app: ☰ menu with Log out for everyone, cleaner Home with Go active, live order tracker with alerts", "App estilo DoorDash: menú ☰ con Cerrar sesión para todos, Inicio del limpiador con Ponerme activo, seguimiento del pedido en vivo con avisos"],
+        ["Saralinda website assistant: on, quote requests in More → Saralinda", "Saralinda, asistente del sitio: encendida, solicitudes en Más → Saralinda"],
         ["WhatsApp agent built and tested: your number = owner mode, everyone else = client / cleaner side, with limits", "Agente de WhatsApp listo y probado: tu número = modo dueño, todos los demás = lado de cliente / limpiador, con límites"]
       ];
       const todo = [
