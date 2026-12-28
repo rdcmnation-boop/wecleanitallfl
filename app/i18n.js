@@ -127,7 +127,7 @@ window.WCIA_I18N = {
     queued_msgs: "{n} avisos esperando el conector",
     // notifications
     notifications: "Avisos", no_notifications: "Sin avisos.",
-    n_job_offer: "Nuevo trabajo {code}", n_booking_assigned: "Tu pedido {code} tiene limpiador",
+    n_sarah_request: "Nueva solicitud de Sarah (Más → Sarah)", n_job_offer: "Nuevo trabajo {code}", n_booking_assigned: "Tu pedido {code} tiene limpiador",
     n_job_assigned: "Te asignaron {code}", n_booking_completed: "Pedido {code} completado",
     n_booking_cancelled: "Pedido {code} cancelado", n_worker_approved: "¡Tu cuenta fue aprobada!",
     n_worker_rejected: "Tu cuenta no fue aprobada", n_worker_suspended: "Tu cuenta fue pausada", n_worker_pending: "Tu cuenta está en revisión",
@@ -270,7 +270,7 @@ window.WCIA_I18N = {
     conn_maps_desc: "Today: by ZIP. Phase 2: real distance with maps.",
     queued_msgs: "{n} alerts waiting for the connector",
     notifications: "Alerts", no_notifications: "No alerts.",
-    n_job_offer: "New job {code}", n_booking_assigned: "Your order {code} has a cleaner",
+    n_sarah_request: "New request from Sarah (More → Sarah)", n_job_offer: "New job {code}", n_booking_assigned: "Your order {code} has a cleaner",
     n_job_assigned: "You were assigned {code}", n_booking_completed: "Order {code} completed",
     n_booking_cancelled: "Order {code} cancelled", n_worker_approved: "Your account was approved!",
     n_worker_rejected: "Your account was not approved", n_worker_suspended: "Your account was paused", n_worker_pending: "Your account is under review",

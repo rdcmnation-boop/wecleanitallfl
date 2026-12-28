@@ -322,9 +322,18 @@
       const es = L(), tr = (en, esTxt) => (es ? esTxt : en);
       const r = S.data.sarah; if (!r) return S.data.loading ? loading() : '<section class="card"><p class="muted">' + esc(tr("Couldn't read Sarah's requests.", "No se pudieron leer las solicitudes de Sarah.")) + "</p></section>";
       const st = { new: tr("New", "Nueva"), contacted: tr("Contacted", "Contactada"), won: tr("Won", "Ganada"), closed: tr("Closed", "Cerrada") };
+      const pushCard = () => {
+        const p = S.data.push; if (!p || p === "hidden") return "";
+        const txt = { on: tr("This phone gets an alert for every new request.", "Este teléfono recibe una alerta por cada solicitud."), off: tr("Get an alert on this phone for every new request.", "Recibe una alerta en este teléfono por cada solicitud."),
+          blocked: tr("Notifications are blocked. Allow them for this app in your phone's settings.", "Las notificaciones están bloqueadas. Actívalas para esta app en los ajustes del teléfono."), none: tr("On iPhone: Share → Add to Home Screen, then open the app from there.", "En iPhone: Compartir → Agregar a inicio, y abre la app desde ahí.") }[p];
+        return '<section class="card"><p class="label">' + icon("bell") + esc(tr("Phone alerts", "Alertas en el teléfono")) + '</p><p class="muted">' + esc(txt) + '</p><div class="row gap wrap-row">' +
+          (p === "off" ? '<button class="btn solid small" data-act="pushset" data-on="1">' + esc(tr("Turn on alerts", "Encender alertas")) + "</button>" : "") +
+          (p === "on" ? '<button class="btn solid small" data-act="pushtest">' + esc(tr("Send a test", "Enviar prueba")) + '</button><button class="btn ghost small" data-act="pushset" data-on="0">' + esc(tr("Turn off alerts", "Apagar alertas")) + "</button>" : "") + "</div></section>";
+      };
       const act = (x, s) => '<button class="btn ghost small" data-act="sarahstatus" data-id="' + esc(x.id) + '" data-s="' + s + '">' + esc(st[s]) + "</button>";
       return '<section class="card"><div class="ag-row"><div><b>Sarah · ' + esc(r.on ? tr("On", "Encendida") : tr("Off", "Apagada")) + "</b><small>" + esc(r.on ? tr("Visitors see Ask Sarah on the commercial page.", "Los visitantes ven Ask Sarah en la página comercial.") : tr("Visitors can't see her.", "Los visitantes no la ven.")) +
         '</small></div><button class="btn ' + (r.on ? "ghost" : "solid") + ' small" style="white-space:nowrap;flex:none" data-act="sarahswitch" data-on="' + (r.on ? "0" : "1") + '">' + esc(r.on ? tr("Turn off", "Apagar") : tr("Turn on", "Encender")) + "</button></div></section>" +
+        pushCard() +
         (r.requests.length ? r.requests.map((x) => '<section class="card"><p class="label">' + esc(x.name) + " · " + esc(st[x.status] || x.status) + '</p><p class="muted">' + esc(when(x.created_at)) + "</p><p>" + esc([x.business_type, x.city].join(" · ")) + "<br>" + esc(x.size + " " + tr("sq ft", "pies²") + " · " + x.often + " · " + x.best_time) + (x.notes ? "<br>" + esc(x.notes) : "") +
           '</p><div class="row gap wrap-row"><a class="btn solid small" href="tel:+1' + esc(x.phone) + '">' + icon("phone") + esc(x.phone.replace(/(...)(...)(....)/, "$1-$2-$3")) + "</a>" + ["contacted", "won", "closed"].filter((s) => s !== x.status).map((s) => act(x, s)).join("") +
           '<button class="link-btn danger" data-act="sarahdelete" data-id="' + esc(x.id) + '">' + esc(tr("Delete", "Borrar")) + "</button></div></section>").join("") : '<section class="card"><p class="muted">' + esc(tr("No requests yet.", "Aún no hay solicitudes.")) + "</p></section>");

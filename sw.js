@@ -20,3 +20,12 @@ self.addEventListener("fetch", (e) => {
     }).catch(() => caches.match(e.request).then((r) => r || caches.match("/")))
   );
 });
+
+// Owner alerts. The push carries no data, so the text here is fixed and never shows a customer's details.
+self.addEventListener("push", (e) => {
+  e.waitUntil(self.registration.showNotification("WE CLEAN IT ALL", { body: "New request from Sarah. Open your owner panel.", icon: "/media/icon-180.png", tag: "sarah", renotify: true }));
+});
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: "window" }).then((w) => (w.length ? w[0].focus() : self.clients.openWindow("/"))));
+});

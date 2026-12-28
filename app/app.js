@@ -204,7 +204,7 @@
         if (sys === "updates") return { activity: await API.adminActivity() };
         if (sys === "customers") return { customers: await API.adminCustomers() };
         if (sys === "agents") { const [agents, pending, log, ov] = await Promise.all([API.adminAgents(), API.adminPendingApprovals(), API.adminAgentLog(50), API.adminAgentOverview().catch(() => null)]); const money = await API.adminMoney().catch(() => null); return { agents, pending, log, ov, money }; }
-        if (sys === "sarah") return { sarah: await API.adminSarah().catch(() => null) };
+        if (sys === "sarah") { const [sarah, push] = await Promise.all([API.adminSarah().catch(() => null), pushState()]); return { sarah, push }; }
         if (sys === "connectors") { const [stats, chat] = await Promise.all([API.adminStats(), API.chatInfo().catch(() => null)]); return { stats, chat }; }
         if (sys === "account") return { dev: S.me && S.me.isAdmin ? await API.deviceStatus().catch(() => null) : null };
         return {};
@@ -221,6 +221,23 @@
   }
   async function loadNotes() { try { S.notes = await API.notifications(); } catch (e) { S.notes = []; } renderBell(); }
   // Pages left open follow the owner's chat switch: checked every minute and when the app comes back to the screen.
+  // Phone alerts for the owner. "none" = this browser can't (on iPhone: only from the Home Screen app).
+  async function pushState() {
+    if (!CFG.VAPID_PUBLIC) return "hidden";
+    if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) return "none";
+    if (Notification.permission === "denied") return "blocked";
+    const reg = await navigator.serviceWorker.getRegistration("/").catch(() => null);
+    return reg && await reg.pushManager.getSubscription().catch(() => null) ? "on" : "off";
+  }
+  async function pushSet(on) {
+    const reg = await navigator.serviceWorker.ready;
+    if (on) {
+      if (await Notification.requestPermission() !== "granted") throw new Error("push_blocked");
+      const key = Uint8Array.from(atob(CFG.VAPID_PUBLIC.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+      const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+      try { await API.adminPushAdd(sub.endpoint); } catch (e) { await sub.unsubscribe().catch(() => {}); throw e; } // never say "on" when the server did not save it
+    } else { const sub = await reg.pushManager.getSubscription(); if (sub) { await API.adminPushRemove(sub.endpoint); await sub.unsubscribe(); } }
+  }
   async function refreshChat() {
     if (document.hidden) return;
     const r = await API.chatInfo().catch(() => null); if (!r) return;
@@ -1285,6 +1302,8 @@
       if (a === "agmsg") msg = !st.messaging_on;
       await run(() => API.adminSaveAgentSettings(cap, auto, null, msg), t("saved")).catch(() => {}); loadTab(true);
     }
+    else if (a === "pushset") { await run(() => pushSet(el.dataset.on === "1"), t("saved")).catch(() => {}); loadTab(true); }
+    else if (a === "pushtest") { await run(() => API.adminPushTest(), lang === "es" ? "Prueba enviada. Mira tu teléfono." : "Test sent. Check your phone.").catch(() => {}); }
     else if (a === "sarahswitch") { await run(() => API.adminSarahSwitch(el.dataset.on === "1"), t("saved")).catch(() => {}); loadTab(true); }
     else if (a === "sarahstatus") { await run(() => API.adminSarahStatus(id, el.dataset.s), t("saved")).catch(() => {}); loadTab(true); }
     else if (a === "sarahdelete") { if (!window.confirm(lang === "es" ? "¿Borrar esta solicitud para siempre?" : "Delete this request forever?")) return; await run(() => API.adminSarahDelete(id), t("saved")).catch(() => {}); loadTab(true); }
