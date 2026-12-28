@@ -63,6 +63,19 @@ async function overHourlyCap(base: string): Promise<boolean> {
   return rows.length >= HOURLY_CAP;
 }
 
+// Per-person cap: 20 AI answers an hour and 60 a day for customers and cleaners, 5 and 10 for guests (ai_user_allow).
+// Unlike the site cap above, this one fails closed: if the check can't run, the AI is not called.
+async function userAllowed(base: string, uid: string): Promise<boolean> {
+  const key = env("SUPABASE_SERVICE_ROLE_KEY");
+  if (!key || !uid) return false;
+  const r = await fetch(base + "/rest/v1/rpc/ai_user_allow", {
+    method: "POST", headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json" }, body: JSON.stringify({ p_uid: uid }),
+  }).catch(() => null);
+  if (!r || !r.ok) { console.error("brain: user cap check failed"); return false; }
+  const d = await r.json().catch(() => null);
+  return !!d && d.ok === true;
+}
+
 // Cleaning knowledge shared by all three assistants. Facts about prices, policies or insurance are never invented here.
 const CLEANING = [
   "CONOCIMIENTO DE LIMPIEZA (lo general de la industria; lo que incluye cada servicio exacto se confirma en la reserva o con la empresa):",
@@ -134,6 +147,8 @@ Deno.serve(async (req) => {
   // and every AI call goes through the $10 monthly cap. Otherwise the app shows its free built-in replies.
   if (role !== "owner" && !(await agentLive("support"))) { await logQuestion(base, role, message, false); return json({ mode: "off" }); }
   if (role !== "owner" && await overHourlyCap(base)) return json({ mode: "limit" }, 429);
+  // Per-person cap (supabase/security-baseline-001/04_ai_caps_per_user.sql). Fails closed: no answer from AI if it can't be checked.
+  if (role !== "owner" && !(await userAllowed(base, uid))) return json({ mode: "limit" }, 429);
 
   const ctx = JSON.stringify(body.context ?? {}).slice(0, 4000);
   const notes = await activeNotes(base, role);
