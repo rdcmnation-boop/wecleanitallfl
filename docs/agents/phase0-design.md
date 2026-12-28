@@ -1,3 +1,5 @@
+> **Confidential. Proprietary to RDCM NATION, INC. All rights reserved.** Do not copy, share, or build anything similar from this without written permission from RDCM NATION, INC.
+
 # We Clean It All — AI agent system, Phase 0 design
 
 Status: **draft for owner review.** No code, no database changes, no live deployment.

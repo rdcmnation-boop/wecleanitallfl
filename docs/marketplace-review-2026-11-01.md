@@ -1,3 +1,5 @@
+> **Confidential. Proprietary to RDCM NATION, INC. All rights reserved.** Do not copy, share, or build anything similar from this without written permission from RDCM NATION, INC.
+
 # Marketplace review — 2026-11-01
 
 Scope: `app/` (browser scripts), `sw.js`, `marketplace/supabase/schema.sql`, live Supabase project `we-clean-it-all`.
