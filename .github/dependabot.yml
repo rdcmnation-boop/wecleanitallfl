@@ -1,0 +1,11 @@
+# Security Baseline 001: watch for updates to the parts this repository uses.
+# The website and the Supabase functions use no outside packages today; the GitHub Actions in .github/workflows do.
+# If a package.json is ever added, add an "npm" entry here too.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5

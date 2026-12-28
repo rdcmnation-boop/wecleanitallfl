@@ -1,0 +1,41 @@
+# Security Baseline 001: every change is tested before it can be published.
+# Runs the website tests (node --test) and every database security suite on a throwaway Postgres inside the runner.
+# Never connects to Supabase and needs no secrets. Free on GitHub (public repository).
+name: Tests
+on:
+  push:
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-retries 20
+    env:
+      PGHOST: localhost
+      PGPORT: "5432"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Website tests
+        run: node --test
+      - name: Database security tests (schema, roles, guest limits, trusted devices)
+        run: |
+          bash marketplace/supabase/test/run_tests.sh
+          bash marketplace/supabase/test/guest_booking_test.sh
+          bash marketplace/supabase/test/trusted_device_test.sh
+      - name: Security Baseline 001 tests (audit log, two-step, alerts, AI caps, deletion)
+        run: bash supabase/security-baseline-001/test/run.sh

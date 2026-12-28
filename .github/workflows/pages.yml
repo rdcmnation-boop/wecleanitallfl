@@ -1,0 +1,40 @@
+# Security Baseline 001: publish the website only after every test passes.
+# OFF until RDCM switches GitHub Pages to "GitHub Actions" (Settings > Pages > Source) and sets the repository
+# variable PAGES_FROM_ACTIONS to true (Settings > Secrets and variables > Actions > Variables). Until then the site keeps
+# publishing straight from the main branch as today, and this workflow only runs the tests.
+# Roll back: Actions > this workflow > pick an earlier successful run > "Re-run all jobs" (or revert the commit on main).
+name: Publish website
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  tests:
+    uses: ./.github/workflows/tests.yml
+  deploy:
+    needs: tests
+    if: vars.PAGES_FROM_ACTIONS == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
