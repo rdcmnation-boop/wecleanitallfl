@@ -671,4 +671,14 @@ footer .row{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-betw
 })();
 </script>
 
+<style>
+#wc-chat-btn{position:fixed;right:16px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:46;min-height:48px;padding:0 20px;border:0;border-radius:24px;background:#a2ea4f;color:#030605;font:600 16px/1 system-ui,sans-serif;cursor:pointer}
+#wc-chat{position:fixed;right:16px;bottom:calc(148px + env(safe-area-inset-bottom,0px));z-index:47;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100vh - 230px));border:1px solid #a2ea4f;border-radius:16px;background:#030605}
+#wc-chat[hidden]{display:none}
+</style>
+<button id="wc-chat-btn" type="button" aria-expanded="false" aria-controls="wc-chat">Chat</button>
+<iframe id="wc-chat" title="Chat" sandbox="allow-scripts allow-forms" referrerpolicy="no-referrer" hidden></iframe>
+<script>
+(function(){var b=document.getElementById('wc-chat-btn'),f=document.getElementById('wc-chat');b.addEventListener('click',function(){if(!f.src)f.src='/comercial/chat/';f.hidden=!f.hidden;b.setAttribute('aria-expanded',String(!f.hidden));b.textContent=f.hidden?'Chat':'Close chat';});})();
+</script>
 </body></html>
