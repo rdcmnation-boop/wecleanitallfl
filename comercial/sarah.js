@@ -1,4 +1,4 @@
-// Sarahcita: website assistant for WE CLEAN IT ALL. Always English. Rule-based: no AI service, no outside company, no cost.
+// Sarahlinda: website assistant for WE CLEAN IT ALL. Always English. Rule-based: no AI service, no outside company, no cost.
 // She never gives a price and never confirms a booking. She stays hidden until the owner turns her on.
 (function () {
   "use strict";
@@ -24,7 +24,7 @@
   var OFFER = "\n\nWould you like me to take the details?";
   var A = {
     urgent: "If anyone is in danger, call 911 now. For an urgent cleaning need, call " + PHONE + ".",
-    who: "I'm Sarahcita, a virtual assistant for WE CLEAN IT ALL. I'm not a person, but our team reads every request.",
+    who: "I'm Sarahlinda, a virtual assistant for WE CLEAN IT ALL. I'm not a person, but our team reads every request.",
     problem: "I'm sorry about that. Please call or text " + PHONE + " so a person can help you.",
     person: "Of course. Call or text " + PHONE + ", or email " + EMAIL + ".",
     job: "Thank you for your interest. Cleaners and cleaning companies can sign up at www.wecleanitallfl.com. Choose Cleaner to start.",
@@ -108,11 +108,11 @@
     "#sarah .l{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:9px;background:#030605}#sarah .m{max-width:86%;padding:10px 14px;border-radius:16px;white-space:pre-line;overflow-wrap:anywhere}#sarah .s{align-self:flex-start;background:#122017}#sarah .u{align-self:flex-end;background:#a2ea4f;color:#0a1405}" +
     "#sarah .k{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px;max-height:200px;overflow-y:auto}#sarah .k p{margin:0;font-size:14px;color:#a6b5aa}#sarah a{color:#a2ea4f}#sarah form{display:flex;gap:8px;padding:10px 14px;border-top:1px solid rgba(162,234,79,.26)}#sarah input{flex:1;min-width:0;min-height:46px;padding:0 14px;border:1px solid rgba(162,234,79,.4);border-radius:23px;background:#030605;color:#f2f3f1;font-size:16px}#sarah :focus-visible,#sarah-btn:focus-visible{outline:2px solid #dcffad;outline-offset:2px}";
   function build() {
-    var st = el("style", "", CSS), b = el("button", "", "Ask Sarahcita"), h = el("div", "h"), n = el("div"), x = el("button", "", "Close"), f = el("form"), g = el("button", "go", "Send");
-    b.id = "sarah-btn"; b.type = x.type = "button"; box = el("section"); box.id = "sarah"; box.hidden = true; box.setAttribute("aria-label", "Chat with Sarahcita");
-    n.append(el("h2", "", "Sarahcita"), el("p", "", "Virtual assistant")); h.append(n, x); L = el("div", "l"); L.setAttribute("role", "log"); L.setAttribute("aria-live", "polite"); K = el("div", "k");
+    var st = el("style", "", CSS), b = el("button", "", "Ask Sarahlinda"), h = el("div", "h"), n = el("div"), x = el("button", "", "Close"), f = el("form"), g = el("button", "go", "Send");
+    b.id = "sarah-btn"; b.type = x.type = "button"; box = el("section"); box.id = "sarah"; box.hidden = true; box.setAttribute("aria-label", "Chat with Sarahlinda");
+    n.append(el("h2", "", "Sarahlinda"), el("p", "", "Virtual assistant")); h.append(n, x); L = el("div", "l"); L.setAttribute("role", "log"); L.setAttribute("aria-live", "polite"); K = el("div", "k");
     I = el("input"); I.maxLength = 300; I.placeholder = "Type your message"; I.setAttribute("aria-label", "Your message"); I.autocomplete = "off"; f.append(I, g); box.append(h, L, K, f); document.body.append(st, b, box);
-    function open(o) { box.hidden = !o; b.hidden = o || EMBED; if (o && !log.length) say("Hello! I'm Sarahcita, the virtual assistant for WE CLEAN IT ALL. We clean businesses in Broward and Miami-Dade.\n\nHow can I help you?", START); if (o || !EMBED) (o ? I : b).focus({ preventScroll: true }); }
+    function open(o) { box.hidden = !o; b.hidden = o || EMBED; if (o && !log.length) say("Hello! I'm Sarahlinda, the virtual assistant for WE CLEAN IT ALL. We clean businesses in Broward and Miami-Dade.\n\nHow can I help you?", START); if (o || !EMBED) (o ? I : b).focus({ preventScroll: true }); }
     if (EMBED) b.hidden = true;
     window.SARAH = { on: true, open: function () { open(true); } };
     b.addEventListener("click", function () { open(true); }); x.addEventListener("click", function () { open(false); });
