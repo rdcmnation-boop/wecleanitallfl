@@ -1,3 +1,11 @@
 User-agent: *
 Allow: /
+# Working files and private app areas are not search pages
+Disallow: /app/
+Disallow: /demo/
+Disallow: /docs/
+Disallow: /marketplace/
+Disallow: /supabase/
+Disallow: /tests/
+Disallow: /sarahlinda/
 Sitemap: https://www.wecleanitallfl.com/sitemap.xml
